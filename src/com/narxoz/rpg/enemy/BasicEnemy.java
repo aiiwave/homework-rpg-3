@@ -1,41 +1,23 @@
 package com.narxoz.rpg.enemy;
 
-public class BasicEnemy implements Enemy {
-    private final String title;
-    private final int damage;
-    private int health;
+import com.narxoz.rpg.combat.Ability;
+import com.narxoz.rpg.loot.LootTable;
 
-    public BasicEnemy(String title, int damage, int health) {
-        this.title = title;
-        this.damage = damage;
-        this.health = health;
+public class BasicEnemy extends Enemy {
+    public BasicEnemy(String name, int health, Ability ability, LootTable loot) {
+        super(name, health, ability, loot);
     }
 
     @Override
-    public String getTitle() {
-        return title;
-    }
-
-    @Override
-    public int getDamage() {
-        return damage;
-    }
-
-    @Override
-    public void applyDamage(int amount) {
-        // TODO: enforce min 0
-        health -= amount;
-        if (health < 0) {
-            health = 0;
+    public void attack() {
+        System.out.println(name + " шабуыл жасауда! Денсаулығы: " + health);
+        if (ability != null) {
+            System.out.println("Қолданылған әдіс: " + ability.getName());
         }
     }
 
     @Override
-    public boolean isDefeated() {
-        return health <= 0;
-    }
-
-    public int getHealth() {
-        return health;
+    public Enemy clone() {
+        return new BasicEnemy(this.name, this.health, this.ability, this.loot);
     }
 }
