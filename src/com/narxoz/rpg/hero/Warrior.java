@@ -1,42 +1,25 @@
 package com.narxoz.rpg.hero;
 
-public class Warrior implements Hero {
-    private final String name;
-    private final int power;
-    private int health;
-
+public class Warrior extends Character {
     public Warrior(String name) {
-        this.name = name;
-        // TODO: tune stats if needed
-        this.power = 20;
-        this.health = 120;
+        super(name);
+        this.health = 150;
+        this.strength = 80;
+        this.intelligence = 10;
     }
 
     @Override
-    public String getName() {
-        return name;
+    public void displayStats() {
+        System.out.println("Жауынгер: " + name + " | HP: " + health + " | Күші: " + strength);
     }
 
     @Override
-    public int getPower() {
-        return power;
+    public String useSpecialAbility() {
+        return "Жойқын соққы!";
     }
 
     @Override
-    public void receiveDamage(int amount) {
-        // TODO: enforce min 0
-        health -= amount;
-        if (health < 0) {
-            health = 0;
-        }
-    }
-
-    @Override
-    public boolean isAlive() {
-        return health > 0;
-    }
-
-    public int getHealth() {
-        return health;
+    public String getCharacterClass() {
+        return "Жауынгер";
     }
 }
