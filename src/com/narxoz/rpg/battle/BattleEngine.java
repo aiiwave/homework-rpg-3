@@ -1,14 +1,11 @@
 package com.narxoz.rpg.battle;
 
 import java.util.List;
-import java.util.Random;
 
 public final class BattleEngine {
     private static BattleEngine instance;
-    private Random random = new Random(1L);
 
-    private BattleEngine() {
-    }
+    private BattleEngine() {}
 
     public static BattleEngine getInstance() {
         if (instance == null) {
@@ -17,22 +14,44 @@ public final class BattleEngine {
         return instance;
     }
 
-    public BattleEngine setRandomSeed(long seed) {
-        this.random = new Random(seed);
-        return this;
-    }
-
-    public void reset() {
-        // TODO: reset any battle state if you add it
-    }
-
     public EncounterResult runEncounter(List<Combatant> teamA, List<Combatant> teamB) {
-        // TODO: validate inputs and run round-based battle
-        // TODO: use random if you add critical hits or target selection
         EncounterResult result = new EncounterResult();
-        result.setWinner("TBD");
-        result.setRounds(0);
-        result.addLog("TODO: implement battle simulation");
+        int rounds = 0;
+        result.addLog("Жекпе-жек басталды!");
+
+        while (isTeamAlive(teamA) && isTeamAlive(teamB)) {
+            rounds++;
+            result.addLog("--- " + rounds + "-Раунд ---");
+
+            executeTurn(teamA, teamB, result);
+            if (!isTeamAlive(teamB)) break;
+
+            executeTurn(teamB, teamA, result);
+        }
+
+        result.setRounds(rounds);
+        result.setWinner(isTeamAlive(teamA) ? "Батырлар тобы" : "Жауыздар тобы");
         return result;
+    }
+
+    private void executeTurn(List<Combatant> attackers, List<Combatant> defenders, EncounterResult result) {
+        for (Combatant attacker : attackers) {
+            if (attacker.isAlive()) {
+                Combatant target = defenders.stream()
+                        .filter(Combatant::isAlive)
+                        .findFirst()
+                        .orElse(null);
+
+                if (target != null) {
+                    int damage = attacker.getAttackPower();
+                    target.takeDamage(damage);
+                    result.addLog(attacker.getName() + " -> " + target.getName() + " нысанасына " + damage + " шабуыл жасады");
+                }
+            }
+        }
+    }
+
+    private boolean isTeamAlive(List<Combatant> team) {
+        return team.stream().anyMatch(Combatant::isAlive);
     }
 }
