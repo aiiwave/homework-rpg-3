@@ -1,33 +1,24 @@
 package com.narxoz.rpg.adapter;
 
 import com.narxoz.rpg.battle.Combatant;
-import com.narxoz.rpg.hero.Hero;
+import com.narxoz.rpg.hero.Character;
 
 public class HeroCombatantAdapter implements Combatant {
-    private final Hero hero;
+    private final Character hero;
 
-    public HeroCombatantAdapter(Hero hero) {
+    public HeroCombatantAdapter(Character hero) {
         this.hero = hero;
     }
 
     @Override
-    public String getName() {
-        return hero.getName();
-    }
+    public String getName() { return hero.getName(); }
 
     @Override
-    public int getAttackPower() {
-        // TODO: translate hero power to combat attack
-        return hero.getPower();
-    }
+    public int getAttackPower() { return hero.getPower(); }
 
     @Override
-    public void takeDamage(int amount) {
-        hero.receiveDamage(amount);
-    }
+    public void takeDamage(int amount) { hero.receiveDamage(amount); }
 
     @Override
-    public boolean isAlive() {
-        return hero.isAlive();
-    }
+    public boolean isAlive() { return hero.isAlive(); }
 }

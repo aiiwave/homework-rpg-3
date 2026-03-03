@@ -1,50 +1,65 @@
 package com.narxoz.rpg;
 
-import com.narxoz.rpg.adapter.EnemyCombatantAdapter;
-import com.narxoz.rpg.adapter.HeroCombatantAdapter;
-import com.narxoz.rpg.battle.BattleEngine;
-import com.narxoz.rpg.battle.Combatant;
-import com.narxoz.rpg.battle.EncounterResult;
-import com.narxoz.rpg.enemy.Goblin;
-import com.narxoz.rpg.hero.Mage;
-import com.narxoz.rpg.hero.Warrior;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.narxoz.rpg.hero.*;
+import com.narxoz.rpg.enemy.*;
+import com.narxoz.rpg.prototype.*;
+import com.narxoz.rpg.combat.*;
+import com.narxoz.rpg.loot.*;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== RPG Battle Engine Demo ===\n");
+        System.out.println("=== Ұлы Дала Жолдары шайқасы ===");
 
-        // TODO: Create heroes and enemies
-        Warrior warrior = new Warrior("Arthas");
-        Mage mage = new Mage("Jaina");
-        Goblin goblin = new Goblin();
+        EnemyRegistry registry = new EnemyRegistry();
 
-        // TODO: Wrap with adapters
-        List<Combatant> heroes = new ArrayList<>();
-        heroes.add(new HeroCombatantAdapter(warrior));
-        heroes.add(new HeroCombatantAdapter(mage));
+        Enemy wolfPrototype = new GoblinMinion(
+                "Көк Бөрі",
+                150,
+                new FlameBreath(),
+                new FireLootTable()
+        );
 
-        List<Combatant> enemies = new ArrayList<>();
-        enemies.add(new EnemyCombatantAdapter(goblin));
+        Enemy shadowPrototype = new GoblinMinion(
+                "Қара Көлеңке",
+                100,
+                new ShadowStrike(),
+                new ShadowLootTable()
+        );
 
-        // TODO: Demonstrate Singleton behavior
-        BattleEngine engineA = BattleEngine.getInstance();
-        BattleEngine engineB = BattleEngine.getInstance();
-        System.out.println("Same instance? " + (engineA == engineB));
-        System.out.println();
+        registry.addPrototype("wolf", wolfPrototype);
+        registry.addPrototype("shadow", shadowPrototype);
 
-        // TODO: Run battle and print summary
-        engineA.setRandomSeed(42L);
-        EncounterResult result = engineA.runEncounter(heroes, enemies);
+        // Кейіпкерлердің есімдерін жаңарту
+        com.narxoz.rpg.hero.Character warrior = new Warrior("Ер Төстік");
+        com.narxoz.rpg.hero.Character mage = new Mage("Сиқыршы Адам");
 
-        System.out.println("Winner: " + result.getWinner());
-        System.out.println("Rounds: " + result.getRounds());
-        for (String line : result.getBattleLog()) {
-            System.out.println(line);
+        System.out.println("\n--- Сіздің жасағыңыз: ---");
+        warrior.displayStats();
+        mage.displayStats();
+
+        System.out.println("\n--- Шайқас алаңы ---");
+
+        Enemy enemy1 = registry.getPrototype("wolf");
+        Enemy enemy2 = registry.getPrototype("shadow");
+
+        if (enemy1 != null) {
+            enemy1.attack();
+            System.out.println(warrior.getName() + " шабуылға шықты: " + warrior.useSpecialAbility());
+            if (enemy1.getLoot() != null) {
+                System.out.println("Жеңіс! Табылған олжа: " + enemy1.getLoot().getItemName());
+            }
         }
 
-        System.out.println("\n=== Demo Complete ===");
+        System.out.println("---------------------------");
+
+        if (enemy2 != null) {
+            enemy2.attack();
+            System.out.println(mage.getName() + " тылсым күшін қолданды: " + mage.useSpecialAbility());
+            if (enemy2.getLoot() != null) {
+                System.out.println("Жеңіс! Табылған олжа: " + enemy2.getLoot().getItemName());
+            }
+        }
+
+        System.out.println("\n=== Ойын аяқталды. ===");
     }
 }

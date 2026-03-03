@@ -1,10 +1,10 @@
 package com.narxoz.rpg.adapter;
 
-import com.narxoz.rpg.battle.Combatant;
 import com.narxoz.rpg.enemy.Enemy;
+import com.narxoz.rpg.combat.Ability;
 
-public class EnemyCombatantAdapter implements Combatant {
-    private final Enemy enemy;
+public class EnemyCombatantAdapter implements Ability {
+    private Enemy enemy;
 
     public EnemyCombatantAdapter(Enemy enemy) {
         this.enemy = enemy;
@@ -12,22 +12,12 @@ public class EnemyCombatantAdapter implements Combatant {
 
     @Override
     public String getName() {
-        return enemy.getTitle();
+        return "Жау: " + enemy.getName();
     }
 
     @Override
-    public int getAttackPower() {
-        // TODO: translate enemy damage to combat attack
-        return enemy.getDamage();
-    }
-
-    @Override
-    public void takeDamage(int amount) {
-        enemy.applyDamage(amount);
-    }
-
-    @Override
-    public boolean isAlive() {
-        return !enemy.isDefeated();
+    public String use() {
+        enemy.attack();
+        return enemy.getName() + " өз қабілетін қолданды!";
     }
 }
